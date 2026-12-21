@@ -1,0 +1,222 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="AfterWrite">ПослеЗаписи</Event>
+		<Event name="OnOpen">ПриОткрытии</Event>
+		<Event name="BeforeWrite">ПередЗаписью</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="Шапка" id="1">
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ШапкаРасширеннаяПодсказка" id="33"/>
+			<ChildItems>
+				<InputField name="Номер" id="2">
+					<DataPath>Объект.Number</DataPath>
+					<ContextMenu name="НомерКонтекстноеМеню" id="34"/>
+					<ExtendedTooltip name="НомерРасширеннаяПодсказка" id="35"/>
+				</InputField>
+				<InputField name="Дата" id="3">
+					<DataPath>Объект.Date</DataPath>
+					<ContextMenu name="ДатаКонтекстноеМеню" id="36"/>
+					<ExtendedTooltip name="ДатаРасширеннаяПодсказка" id="37"/>
+				</InputField>
+				<InputField name="Кассир" id="4">
+					<DataPath>Объект.Кассир</DataPath>
+					<ContextMenu name="КассирКонтекстноеМеню" id="38"/>
+					<ExtendedTooltip name="КассирРасширеннаяПодсказка" id="39"/>
+				</InputField>
+				<InputField name="Статус" id="5">
+					<DataPath>Объект.Статус</DataPath>
+					<ContextMenu name="СтатусКонтекстноеМеню" id="40"/>
+					<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="41"/>
+					<Events>
+						<Event name="OnChange">СтатусПриИзменении</Event>
+					</Events>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Блюда" id="10">
+			<Representation>List</Representation>
+			<Height>4</Height>
+			<DataPath>Объект.Блюда</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="БлюдаКонтекстноеМеню" id="42"/>
+			<AutoCommandBar name="БлюдаКоманднаяПанель" id="15"/>
+			<ExtendedTooltip name="БлюдаРасширеннаяПодсказка" id="43"/>
+			<SearchStringAddition name="БлюдаСтрокаПоиска" id="44">
+				<AdditionSource>
+					<Item>Блюда</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="БлюдаСтрокаПоискаКонтекстноеМеню" id="45"/>
+				<ExtendedTooltip name="БлюдаСтрокаПоискаРасширеннаяПодсказка" id="46"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="БлюдаСостояниеПросмотра" id="47">
+				<AdditionSource>
+					<Item>Блюда</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="БлюдаСостояниеПросмотраКонтекстноеМеню" id="48"/>
+				<ExtendedTooltip name="БлюдаСостояниеПросмотраРасширеннаяПодсказка" id="49"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="БлюдаУправлениеПоиском" id="50">
+				<AdditionSource>
+					<Item>Блюда</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="БлюдаУправлениеПоискомКонтекстноеМеню" id="51"/>
+				<ExtendedTooltip name="БлюдаУправлениеПоискомРасширеннаяПодсказка" id="52"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="AfterDeleteRow">Пересчитать</Event>
+			</Events>
+			<ChildItems>
+				<InputField name="БлюдаБлюдо" id="11">
+					<DataPath>Объект.Блюда.Блюдо</DataPath>
+					<ContextMenu name="БлюдаБлюдоКонтекстноеМеню" id="53"/>
+					<ExtendedTooltip name="БлюдаБлюдоРасширеннаяПодсказка" id="54"/>
+					<Events>
+						<Event name="OnChange">БлюдоПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="БлюдаКоличество" id="12">
+					<DataPath>Объект.Блюда.Количество</DataPath>
+					<ContextMenu name="БлюдаКоличествоКонтекстноеМеню" id="55"/>
+					<ExtendedTooltip name="БлюдаКоличествоРасширеннаяПодсказка" id="56"/>
+					<Events>
+						<Event name="OnChange">Пересчитать</Event>
+					</Events>
+				</InputField>
+				<InputField name="БлюдаЦена" id="13">
+					<DataPath>Объект.Блюда.Цена</DataPath>
+					<ContextMenu name="БлюдаЦенаКонтекстноеМеню" id="57"/>
+					<ExtendedTooltip name="БлюдаЦенаРасширеннаяПодсказка" id="58"/>
+					<Events>
+						<Event name="OnChange">Пересчитать</Event>
+					</Events>
+				</InputField>
+				<InputField name="БлюдаСумма" id="14">
+					<DataPath>Объект.Блюда.Сумма</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="БлюдаСуммаКонтекстноеМеню" id="59"/>
+					<ExtendedTooltip name="БлюдаСуммаРасширеннаяПодсказка" id="60"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<Table name="Товары" id="20">
+			<Representation>List</Representation>
+			<Height>4</Height>
+			<DataPath>Объект.Товары</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="ТоварыКонтекстноеМеню" id="61"/>
+			<AutoCommandBar name="ТоварыКоманднаяПанель" id="25"/>
+			<ExtendedTooltip name="ТоварыРасширеннаяПодсказка" id="62"/>
+			<SearchStringAddition name="ТоварыСтрокаПоиска" id="63">
+				<AdditionSource>
+					<Item>Товары</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТоварыСтрокаПоискаКонтекстноеМеню" id="64"/>
+				<ExtendedTooltip name="ТоварыСтрокаПоискаРасширеннаяПодсказка" id="65"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="ТоварыСостояниеПросмотра" id="66">
+				<AdditionSource>
+					<Item>Товары</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="ТоварыСостояниеПросмотраКонтекстноеМеню" id="67"/>
+				<ExtendedTooltip name="ТоварыСостояниеПросмотраРасширеннаяПодсказка" id="68"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="ТоварыУправлениеПоиском" id="69">
+				<AdditionSource>
+					<Item>Товары</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="ТоварыУправлениеПоискомКонтекстноеМеню" id="70"/>
+				<ExtendedTooltip name="ТоварыУправлениеПоискомРасширеннаяПодсказка" id="71"/>
+			</SearchControlAddition>
+			<Events>
+				<Event name="AfterDeleteRow">Пересчитать</Event>
+			</Events>
+			<ChildItems>
+				<InputField name="ТоварыТовар" id="21">
+					<DataPath>Объект.Товары.Товар</DataPath>
+					<ContextMenu name="ТоварыТоварКонтекстноеМеню" id="72"/>
+					<ExtendedTooltip name="ТоварыТоварРасширеннаяПодсказка" id="73"/>
+					<Events>
+						<Event name="OnChange">ТоварПриИзменении</Event>
+					</Events>
+				</InputField>
+				<InputField name="ТоварыКоличество" id="22">
+					<DataPath>Объект.Товары.Количество</DataPath>
+					<ContextMenu name="ТоварыКоличествоКонтекстноеМеню" id="74"/>
+					<ExtendedTooltip name="ТоварыКоличествоРасширеннаяПодсказка" id="75"/>
+					<Events>
+						<Event name="OnChange">Пересчитать</Event>
+					</Events>
+				</InputField>
+				<InputField name="ТоварыЦена" id="23">
+					<DataPath>Объект.Товары.Цена</DataPath>
+					<ContextMenu name="ТоварыЦенаКонтекстноеМеню" id="76"/>
+					<ExtendedTooltip name="ТоварыЦенаРасширеннаяПодсказка" id="77"/>
+					<Events>
+						<Event name="OnChange">Пересчитать</Event>
+					</Events>
+				</InputField>
+				<InputField name="ТоварыСумма" id="24">
+					<DataPath>Объект.Товары.Сумма</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ContextMenu name="ТоварыСуммаКонтекстноеМеню" id="78"/>
+					<ExtendedTooltip name="ТоварыСуммаРасширеннаяПодсказка" id="79"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+		<UsualGroup name="Подвал" id="30">
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ПодвалРасширеннаяПодсказка" id="80"/>
+			<ChildItems>
+				<Button name="КнопкаПересчитать" id="31">
+					<Type>UsualButton</Type>
+					<CommandName>Form.Command.Пересчитать</CommandName>
+					<ExtendedTooltip name="КнопкаПересчитатьРасширеннаяПодсказка" id="81"/>
+				</Button>
+				<LabelDecoration name="Итого" id="32">
+					<TextColor>#006858</TextColor>
+					<Font ref="style:NormalTextFont" height="14" bold="true" kind="StyleItem"/>
+					<Title formatted="false">
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Итого</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="ИтогоКонтекстноеМеню" id="82"/>
+					<ExtendedTooltip name="ИтогоРасширеннаяПодсказка" id="83"/>
+				</LabelDecoration>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.Покупка</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Пересчитать" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пересчитать</v8:content>
+				</v8:item>
+			</Title>
+			<Action>Пересчитать</Action>
+		</Command>
+	</Commands>
+</Form>
