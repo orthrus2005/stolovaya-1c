@@ -53,6 +53,44 @@
 					</Method>
 				</ChildObjects>
 			</URLTemplate>
+			<URLTemplate uuid="57a7b2c4-3c72-47e8-8499-2599f3cdbf2d">
+				<Properties>
+					<Name>Расчет</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/v1/total</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="cb3b4e49-f349-482b-8afa-9ecd914713b9">
+						<Properties>
+							<Name>Рассчитать</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>POST</HTTPMethod>
+							<Handler>РассчитатьСтоимость</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
+			<URLTemplate uuid="3e1f47f7-74e2-480e-81cc-e85347ec2df2">
+				<Properties>
+					<Name>Роли</Name>
+					<Synonym/>
+					<Comment/>
+					<Template>/v1/roles</Template>
+				</Properties>
+				<ChildObjects>
+					<Method uuid="a93d647b-cc98-4a2d-9086-544661259005">
+						<Properties>
+							<Name>Получить</Name>
+							<Synonym/>
+							<Comment/>
+							<HTTPMethod>GET</HTTPMethod>
+							<Handler>ПолучитьРоли</Handler>
+						</Properties>
+					</Method>
+				</ChildObjects>
+			</URLTemplate>
 		</ChildObjects>
 	</HTTPService>
 </MetaDataObject>
